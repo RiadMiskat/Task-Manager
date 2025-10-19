@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:task_project/UI/Screens/Sign_in_screen.dart';
 import 'package:task_project/UI/Screens/splash_screen.dart';
+
+import 'UI/Screens/sign_up_screen.dart';
 class TaskManaggerApp extends StatelessWidget {
   const TaskManaggerApp({super.key});
 
@@ -63,6 +65,7 @@ class TaskManaggerApp extends StatelessWidget {
         routes: {
          SplashScreen.name : (context) => SplashScreen(),
        SignInScreen.name : (context) => SignInScreen(),
+          SignUpScreen.name : (context) => SignUpScreen(),
     },
     );
   }

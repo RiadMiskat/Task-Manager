@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:task_project/UI/Screens/sign_up_screen.dart';
 import 'package:task_project/UI/widgets/Screen_background.dart';
+import 'package:task_project/ UI/Screens/sign_up_screen.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -150,6 +152,15 @@ class _SignInScreenState extends State<SignInScreen> {
     if (_formKey.currentState!.validate()) {}
   }
 
-  void _onTapSignUpButton() {}
+  void _onTapSignUpButton() {
+    Navigator.pushNamed(
+      context,
+      SignUpScreen.name,
+    );
+  }
   void _onTapForgotPasswordButton() {}
-}
+
+
+  }
+
+
