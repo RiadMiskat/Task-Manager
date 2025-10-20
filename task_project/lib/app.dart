@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:task_project/UI/Screens/Sign_in_screen.dart';
+import 'package:task_project/UI/Screens/change_password_screen.dart';
+import 'package:task_project/UI/Screens/pin_verification_screen.dart';
 import 'package:task_project/UI/Screens/splash_screen.dart';
+import 'package:task_project/UI/Screens/forgot_password_email_screen.dart';
 
 import 'UI/Screens/sign_up_screen.dart';
 class TaskManaggerApp extends StatelessWidget {
@@ -66,6 +69,9 @@ class TaskManaggerApp extends StatelessWidget {
          SplashScreen.name : (context) => SplashScreen(),
        SignInScreen.name : (context) => SignInScreen(),
           SignUpScreen.name : (context) => SignUpScreen(),
+          ForgotPasswordEmailScreen.name : (context) => ForgotPasswordEmailScreen(),
+          PinVerificationScreen.name : (context) => PinVerificationScreen(),
+          ChangePasswordScreen.name : (context) => ChangePasswordScreen(),
     },
     );
   }
