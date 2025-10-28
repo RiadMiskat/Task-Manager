@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
 
+enum TaskType {
+  tNew,
+  Progress,
+  Completed,
+  Cancelled
+}
+
 class TaskCard extends StatelessWidget {
   const TaskCard({
-    super.key,
+    super.key, required this.taskType,
   });
+
+  final String taskType;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +35,9 @@ class TaskCard extends StatelessWidget {
 
             Row(
               children: [
-                Chip(label: Text('New', style: TextStyle(color: Colors.white),),
+                Chip(label: Text(_getTaskTypeName(), style: TextStyle(color: Colors.white),),
                   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  backgroundColor: Colors.green,
+                  backgroundColor: _getTaskChipColor(),
 
                   shape:  RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20)
@@ -44,4 +53,36 @@ class TaskCard extends StatelessWidget {
       ),
     );
   }
+  Color _getTaskChipColor(){
+    switch (taskType) {
+      case 'taskType.tNew':
+        return Colors.green;
+      case 'taskType.Progress':
+        return Colors.purple;
+      case 'taskType.Completed':
+        return Colors.blue;
+      case 'taskType.Cancelled':
+        return Colors.red;
+      default:
+        return Colors.grey;
+    }
+  }
+
+  String _getTaskTypeName(){
+    switch (taskType) {
+      case 'taskType.tNew':
+        return 'New';
+      case 'taskType.Progress':
+        return 'In Progress';
+      case 'taskType.Completed':
+        return 'Completed';
+      case 'taskType.Cancelled':
+        return 'Cancelled';
+      default:
+        return 'Unknown';
+    }
+  }
+
+
+
 }

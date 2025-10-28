@@ -42,20 +42,23 @@ class _NewTaskListScreenState extends State<NewTaskListScreen> {
                 shrinkWrap: true,
                 itemCount: 10,
                 itemBuilder: (context, index) {
-                  return TaskCard();
+                  return TaskCard(
+                    taskType: 'taskType.tNew',
+                  );
                 }))
 
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed:_onTapAddNewTaskButton, child: Icon(Icons.add),),
+        onPressed:  _onTapAddNewTaskButton, child: Icon(Icons.add),),
     );
   }
 
   void _onTapAddNewTaskButton() {
 
-  }
 
+
+  }
 }
 

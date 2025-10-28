@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:task_project/UI/Screens/cancllled_task_list_screen.dart';
 import 'package:task_project/UI/Screens/new_task_list_screen.dart';
+import 'package:task_project/UI/Screens/progress_task_list_screen.dart';
 
 
 import '../widgets/tm_app_bar.dart';
+import 'New_tasklist_screen.dart';
 
 
 class MainNavBarHolderScreen extends StatefulWidget {
@@ -16,7 +19,10 @@ class MainNavBarHolderScreen extends StatefulWidget {
 
 class _MainNavBarHolderScreenState extends State<MainNavBarHolderScreen> {
   List<Widget> _Screens = [
-    NewTaskListScreen()
+    NewTaskListScreen(),
+    ProgressTaskListScreen(),
+    NewTasklistScreen2(),
+    CancllledTaskListScreen(),
   ];
   int _selectedIndex = 0;
   @override
@@ -34,9 +40,9 @@ class _MainNavBarHolderScreenState extends State<MainNavBarHolderScreen> {
         },
           destinations: [
             NavigationDestination(icon: Icon(Icons.account_balance_rounded), label:'bank account' ),
-            NavigationDestination(icon: Icon(Icons.account_box_outlined), label:'My account' ),
-            NavigationDestination(icon: Icon(Icons.access_alarm_outlined ), label:'time' ),
-            NavigationDestination(icon: Icon(Icons.accessibility_sharp), label:'Human' ),
+            NavigationDestination(icon: Icon(Icons.arrow_circle_right_outlined), label:'progress' ),
+            NavigationDestination(icon: Icon(Icons.facebook ), label:'Competed' ),
+            NavigationDestination(icon: Icon(Icons.cancel_outlined), label:'Cancle' ),
           ]
 
       ),
