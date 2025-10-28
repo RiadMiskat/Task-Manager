@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:task_project/UI/Screens/forgot_password_email_screen.dart';
+import 'package:task_project/UI/Screens/main_nav_bar_holder_screen.dart';
 import 'package:task_project/UI/Screens/sign_up_screen.dart';
 import 'package:task_project/UI/widgets/Screen_background.dart';
 import 'package:task_project/ UI/Screens/sign_up_screen.dart';
@@ -150,8 +151,11 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 
   void _onTapSignInButton() {
-    if (_formKey.currentState!.validate()) {}
+    if (_formKey.currentState!.validate()) {
 
+
+    }
+   Navigator.pushNamedAndRemoveUntil(context, MainNavBarHolderScreen.name, (predicate)=> false);
   }
 
   void _onTapSignUpButton() {

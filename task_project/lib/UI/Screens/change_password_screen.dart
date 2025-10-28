@@ -5,6 +5,8 @@ import 'package:task_project/UI/Screens/sign_up_screen.dart';
 import 'package:task_project/UI/widgets/Screen_background.dart';
 import 'package:task_project/ UI/Screens/sign_up_screen.dart';
 
+import 'Sign_in_screen.dart';
+
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
   static const String name = '/change-password';
@@ -168,7 +170,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
 
   void _onTapSignInButton() {
-    Navigator.pop(context);
+    Navigator.pushNamedAndRemoveUntil(context, SignInScreen.name,(predicate)=> false);
   }
   void _onTapForgotPasswordButton() {}
 

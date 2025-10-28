@@ -5,6 +5,7 @@ import 'package:task_project/UI/Screens/pin_verification_screen.dart';
 import 'package:task_project/UI/Screens/splash_screen.dart';
 import 'package:task_project/UI/Screens/forgot_password_email_screen.dart';
 
+import 'UI/Screens/main_nav_bar_holder_screen.dart';
 import 'UI/Screens/sign_up_screen.dart';
 class TaskManaggerApp extends StatelessWidget {
   const TaskManaggerApp({super.key});
@@ -72,6 +73,7 @@ class TaskManaggerApp extends StatelessWidget {
           ForgotPasswordEmailScreen.name : (context) => ForgotPasswordEmailScreen(),
           PinVerificationScreen.name : (context) => PinVerificationScreen(),
           ChangePasswordScreen.name : (context) => ChangePasswordScreen(),
+          MainNavBarHolderScreen.name : (context) => MainNavBarHolderScreen(),
     },
     );
   }
