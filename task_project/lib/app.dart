@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:task_project/UI/Screens/Sign_in_screen.dart';
+import 'package:task_project/UI/Screens/add_new_task_screen.dart';
 import 'package:task_project/UI/Screens/change_password_screen.dart';
 import 'package:task_project/UI/Screens/pin_verification_screen.dart';
 import 'package:task_project/UI/Screens/splash_screen.dart';
@@ -74,6 +75,7 @@ class TaskManaggerApp extends StatelessWidget {
           PinVerificationScreen.name : (context) => PinVerificationScreen(),
           ChangePasswordScreen.name : (context) => ChangePasswordScreen(),
           MainNavBarHolderScreen.name : (context) => MainNavBarHolderScreen(),
+          AddNewTaskScreen.name : (context) => AddNewTaskScreen(),
     },
     );
   }
