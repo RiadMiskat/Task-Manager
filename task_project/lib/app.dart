@@ -5,15 +5,18 @@ import 'package:task_project/UI/Screens/change_password_screen.dart';
 import 'package:task_project/UI/Screens/pin_verification_screen.dart';
 import 'package:task_project/UI/Screens/splash_screen.dart';
 import 'package:task_project/UI/Screens/forgot_password_email_screen.dart';
+import 'package:task_project/UI/Screens/update_profile_screen.dart';
 
 import 'UI/Screens/main_nav_bar_holder_screen.dart';
 import 'UI/Screens/sign_up_screen.dart';
 class TaskManaggerApp extends StatelessWidget {
   const TaskManaggerApp({super.key});
+  static  GlobalKey<NavigatorState> navigator = GlobalKey<NavigatorState>();
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: navigator,
         debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorSchemeSeed: Colors.green,
@@ -76,6 +79,7 @@ class TaskManaggerApp extends StatelessWidget {
           ChangePasswordScreen.name : (context) => ChangePasswordScreen(),
           MainNavBarHolderScreen.name : (context) => MainNavBarHolderScreen(),
           AddNewTaskScreen.name : (context) => AddNewTaskScreen(),
+          UpdateProfileScreen.name : (context) => UpdateProfileScreen(),
     },
     );
   }
