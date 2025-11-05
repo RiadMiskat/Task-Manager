@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:task_project/UI/widgets/Screen_background.dart';
 
 import '../widgets/tm_app_bar.dart';
@@ -20,6 +21,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
   final TextEditingController _passwordTEController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final ImagePicker _imagePicker = ImagePicker();
+  XFile? _selectedImage;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,7 +38,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 children: [
                   Center(
                     child: Column(
+
                       children: [
+
                         const SizedBox(height: 40),
                         Text(
                           'Update Profile',
@@ -45,6 +50,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                         //TODO: Design photo selector
                         SizedBox(height: 15),
 
+                        _BuildPhotoPicker(),
+                        SizedBox(height: 8,),
                         TextFormField(
                           controller: _emailTEController,
                           textInputAction: TextInputAction.next,
@@ -236,6 +243,45 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     );
   }
 
+  Widget _BuildPhotoPicker() {
+    return GestureDetector(
+      onTap: _onTapPhotoPicker,
+      child: Container(
+                          height: 60,
+                          width: 60,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            color: Colors.white,
+                          ),
+                          child: Container(
+                            width: 100,
+                            height: 200,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(8),
+
+                                bottomLeft: Radius.circular(8),
+
+                              ),
+                              color: Colors.grey,
+                            ),
+                            alignment: Alignment.center,
+                            child: Text('Photo', style: TextStyle( color: Colors.white,)
+
+                            ),
+                          ),
+                        ),
+    );
+  }
+  Future<void> _onTapPhotoPicker() async {
+    final XFile? pickedImage = await _imagePicker.pickImage(source: ImageSource.gallery);
+    if (pickedImage != null) {
+      _selectedImage = pickedImage;
+      setState(() {
+
+      });
+    }
+  }
   void _onTapSignUpButton() {
     if (_formKey.currentState!.validate()) {}
   }

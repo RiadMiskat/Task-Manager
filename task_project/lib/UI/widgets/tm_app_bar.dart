@@ -60,7 +60,9 @@ class _TMAppBarState extends State<TMAppBar> {
          Navigator.pushNamedAndRemoveUntil(context, SignInScreen.name, (predicate) => false);
   }
   void _onTapProfileInfo(){
-    //if(TaskManaggerApp.navigator.currentState!.)
+    if (ModalRoute.of(context)!.settings.name == UpdateProfileScreen.name){
+      return;
+    }
     Navigator.pushNamed(context, UpdateProfileScreen.name);
   }
 }
